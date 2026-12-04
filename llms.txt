@@ -1,9 +1,9 @@
 # GKHT Exotics
 
-> Owner-operated exotic and luxury car rental in Los Angeles, Phoenix/Scottsdale, Miami and San Francisco. 87 vehicles from $250/day, delivered to your hotel, home or venue. 66 of 87 vehicles rent to drivers 18 and older and another 15 at 21+, with no young-driver fee. Owned by Garrett Leake (@gkht). Call or text (602) 834-4238.
+> Owner-operated exotic and luxury car rental in Los Angeles, Phoenix/Scottsdale, Miami and San Francisco. 88 vehicles from $250/day, delivered to your hotel, home or venue. 66 of 88 vehicles rent to drivers 18 and older and another 16 at 21+, with no young-driver fee. Owned by Garrett Leake (@gkht). Call or text (602) 834-4238.
 
 ## Key facts
-- Minimum age: 18+ on 66 vehicles, 21+ on 15, 25+ on the rest (shown on every vehicle page)
+- Minimum age: 18+ on 66 vehicles, 21+ on 16, 25+ on the rest (shown on every vehicle page)
 - No young-driver surcharge: the listed daily rate is the rate at any age
 - Requirements: valid driver's license, full comprehensive & collision insurance in the renter's name, refundable security deposit ($800–$2,000, listed per vehicle)
 - Delivery: hotel, home, venue or airport in each metro (fees may apply outside the metro)
@@ -12,7 +12,7 @@
 
 ## Locations
 - Los Angeles, CA: 41 self-drive vehicles, from $450/day; 41 available at 18+
-- Phoenix / Scottsdale, AZ: 26 self-drive vehicles, from $250/day; 5 available at 18+, 15 more at 21+
+- Phoenix / Scottsdale, AZ: 27 self-drive vehicles, from $250/day; 5 available at 18+, 16 more at 21+
 - Miami, FL: 14 self-drive vehicles, from $400/day; 14 available at 18+
 - San Francisco, CA: 4 self-drive vehicles, from $320/day; 4 available at 18+
 
@@ -24,8 +24,8 @@
 
 ## Main pages
 - [Exotic Car Rental — LA, Phoenix, Miami & SF](https://gkhtexotics.com/)
-- [Exotic & Luxury Car Rental Fleet — 87 Vehicles](https://gkhtexotics.com/fleet)
-- [Arizona fleet (Phoenix & Scottsdale) — 27 vehicles](https://gkhtexotics.com/fleet/az)
+- [Exotic & Luxury Car Rental Fleet — 88 Vehicles](https://gkhtexotics.com/fleet)
+- [Arizona fleet (Phoenix & Scottsdale) — 28 vehicles](https://gkhtexotics.com/fleet/az)
 - [Los Angeles fleet — 42 vehicles](https://gkhtexotics.com/fleet/la)
 - [Miami fleet — 14 vehicles](https://gkhtexotics.com/fleet/miami)
 - [San Francisco fleet — 4 vehicles](https://gkhtexotics.com/fleet/sf)
@@ -78,6 +78,7 @@
 - [Cadillac Escalade Rental Scottsdale — $349/day](https://gkhtexotics.com/cars/az-royal-cadillac-escalade)
 - [Chevrolet Corvette C8 (Custom) Rental — Phoenix, AZ](https://gkhtexotics.com/cars/az-royal-chevrolet-corvette-c8-custom)
 - [Ferrari 488 Spider Rental — Scottsdale, AZ](https://gkhtexotics.com/cars/az-royal-ferrari)
+- [Lamborghini Huracán (Custom) Rental — Phoenix, AZ](https://gkhtexotics.com/cars/az-royal-lamborghini-huracan-custom)
 - [Lamborghini Urus Rental Phoenix — $1,249/day](https://gkhtexotics.com/cars/az-royal-lamborghini-urus)
 - [Lincoln Navigator Rental Phoenix — $250/day](https://gkhtexotics.com/cars/az-royal-lincoln-navigator)
 - [McLaren 720S Rental — Phoenix & Scottsdale, AZ](https://gkhtexotics.com/cars/az-royal-mclaren)
