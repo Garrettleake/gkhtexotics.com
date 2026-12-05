@@ -148,3 +148,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el.textContent.trim() !== y) el.textContent = y;
   });
 })();
+
+/* ---- Google Ads conversion measurement (added 5 Dec 2026) ----
+   Lets Google Ads count how many ad clicks turn into a tap on the phone
+   number, a tap on the text link, or a sent booking form. Nothing else.
+   - Measurement only: Google's ad-personalisation signals are switched off.
+   - No form answers or contact details are passed to Google.
+   - Does not load at all when the browser sends Global Privacy Control or
+     Do Not Track (see privacy.html, section 8). Keep the two in step.
+   Account 922-274-3133. Conversion actions: "Phone or text tap on website"
+   and "Booking form sent". */
+(function () {
+  if (window.location.protocol === 'file:') return;
+  if (navigator.globalPrivacyControl === true ||
+      navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+
+  var AW_ID = 'AW-10834088798';
+  var TAP = AW_ID + '/pI8tCL_lhsYdEN6mjK4o';
+  var FORM = AW_ID + '/Q87eCOr-hsYdEN6mjK4o';
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('set', 'allow_ad_personalization_signals', false);
+  gtag('config', AW_ID);
+
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + AW_ID;
+  document.head.appendChild(s);
+
+  /* Phone and text links. The "Reserve" text link opens the contact page on
+     desktop instead of a text, so text links only count on phones. */
+  var isPhone = /Mobi|Android/i.test(navigator.userAgent);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="sms:"]') : null;
+    if (!a) return;
+    if (a.getAttribute('href').indexOf('sms:') === 0 && !isPhone) return;
+    gtag('event', 'conversion', { send_to: TAP, value: 1.0, currency: 'USD' });
+  }, true);
+
+  /* Booking form (Tally embed on the contact page). Tally tells the page
+     when a form is sent; only that fact is counted, never the answers. */
+  var formCounted = false;
+  window.addEventListener('message', function (e) {
+    if (formCounted || !/(^|\.)tally\.so$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
+    var d = e.data;
+    var name = typeof d === 'string' ? d : (d && d.event) || '';
+    if (String(name).indexOf('Tally.FormSubmitted') === -1) return;
+    formCounted = true;
+    gtag('event', 'conversion', { send_to: FORM, value: 1.0, currency: 'USD' });
+  });
+})();
