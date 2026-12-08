@@ -560,14 +560,17 @@
 @media (max-width: 768px) {
   /* .hero is display:flex. Once the featured card stops being absolutely
      positioned it becomes a SECOND FLEX ITEM and gets squeezed into a narrow
-     column beside the hero text. Switch to block so the two stack instead. */
-  .hero {
+     column beside the hero text. Switch to block so the two stack instead.
+     Scoped with :has() so the hero stays a full-height centred block when the
+     card is not on the page (card removed from index.html on 7 Dec 2026). */
+  .hero:has(.hero-featured) {
     display: block;
     height: auto;
     min-height: 0;
     padding-bottom: 36px;
   }
-  .hero__content { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 36px; }
+  .hero:has(.hero-featured) .hero__content { padding-top: calc(var(--nav-h) + 72px); padding-bottom: 36px; }
+  .hero:not(:has(.hero-featured)) { min-height: 600px; }
   .hero-featured {
     position: static;
     width: auto;
