@@ -30,6 +30,7 @@ header.top h1{font-size:1.3rem;margin:2px 0 0}
 .btn:hover{border-color:#555}
 .btn.on{background:var(--txt);color:#000;border-color:var(--txt);font-weight:600}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+select option{background:#fff;color:#000}
 .bar select,.bar input[type=date]{background:#0d0d0d;color:var(--txt);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:.82rem;color-scheme:dark}
 .rangeinfo{color:var(--mut);font-size:.84rem;margin:4px 0 18px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
@@ -46,7 +47,8 @@ section .sub{color:var(--mut);font-size:.8rem;margin:0 0 12px}
 .twowrap{margin-bottom:16px}
 table{width:100%;border-collapse:collapse;font-size:.84rem}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal;word-break:break-word}
+th:first-child,td:first-child{text-align:left;white-space:normal;word-break:normal;overflow-wrap:break-word;min-width:190px}
+#daytbl th:first-child,#daytbl td:first-child,#leadtbl th:first-child,#leadtbl td:first-child,.mbox .daycol{min-width:0;white-space:nowrap}
 th{font-weight:600;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
 tr:last-child td{border-bottom:0}
 tfoot td{font-weight:700;border-top:1px solid #3a3a3a}
@@ -77,7 +79,7 @@ tr.click:hover td,li.click:hover{background:#1b1b1b}
 @media(max-width:600px){.mini{grid-template-columns:repeat(2,1fr)}}
 footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.two section{margin-bottom:16px}.twowrap{margin-bottom:0}}
-@media(max-width:480px){.kpi .v{font-size:1.25rem}th,td{padding:6px 5px;font-size:.78rem}}
+@media(max-width:480px){.kpi .v{font-size:1.25rem}th,td{padding:6px 5px;font-size:.78rem}th:first-child,td:first-child{min-width:150px}}
 </style>
 </head>
 <body>
@@ -138,7 +140,6 @@ footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
     <div class="xscroll"><table id="roundtbl"></table></div>
   </section>
 
-  <div class="two twowrap">
     <section>
       <h2>Ad keywords</h2>
       <p class="sub" id="ksub"></p>
@@ -149,7 +150,6 @@ footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
       <p class="sub" id="tsub"></p>
       <div class="scroll xscroll"><table id="sttbl"></table></div>
     </section>
-  </div>
 
   <div class="two twowrap">
     <section>
