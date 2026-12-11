@@ -23,7 +23,8 @@
       var p = window.location.pathname, s = window.location.search, h = window.location.hash;
       var to = null;
       var gone = { '/cars/la-joon-porsche-911-gt3': '/cars/la-joon-porsche-911-gt3-rs',
-                   '/cars/az-royal-chevrolet-corvette-z06': '/cars/az-black-label-corvette-z06' };
+                   '/cars/az-royal-chevrolet-corvette-z06': '/cars/az-black-label-corvette-z06',
+                   '/cars/az-desert-luxe-lamborghini-huracan-spider': '/cars/az-black-label-lamborghini-huracan-lp610' };
       var key = p.replace(/\.html$/i, '').replace(/\/+$/, '').toLowerCase();
       if (gone[key]) to = gone[key];
       /* Per-city fleet pages live at /fleet/az, /fleet/la, /fleet/miami, /fleet/sf.
