@@ -1,6 +1,6 @@
 # GKHT Exotics
 
-> Owner-operated exotic and luxury car rental in Los Angeles, Phoenix/Scottsdale, Miami and San Francisco. 95 vehicles from $250/day, delivered to your hotel, home or venue. 67 of 95 vehicles rent to drivers 18 and older and another 19 at 21+, with no young-driver fee. Owned by Garrett Leake (@gkht). Call or text (602) 834-4238.
+> Owner-operated exotic and luxury car rental in Los Angeles, Phoenix/Scottsdale, Miami and San Francisco. 94 vehicles from $250/day, delivered to your hotel, home or venue. 67 of 94 vehicles rent to drivers 18 and older and another 19 at 21+, with no young-driver fee. Owned by Garrett Leake (@gkht). Call or text (602) 834-4238.
 
 ## Key facts
 - Minimum age: 18+ on 67 vehicles, 21+ on 19, 25+ on the rest (shown on every vehicle page)
@@ -12,7 +12,7 @@
 
 ## Locations
 - Los Angeles, CA: 41 self-drive vehicles, from $450/day; 41 available at 18+
-- Phoenix / Scottsdale, AZ: 34 self-drive vehicles, from $250/day; 6 available at 18+, 19 more at 21+
+- Phoenix / Scottsdale, AZ: 33 self-drive vehicles, from $250/day; 6 available at 18+, 19 more at 21+
 - Miami, FL: 14 self-drive vehicles, from $400/day; 14 available at 18+
 - San Francisco, CA: 4 self-drive vehicles, from $320/day; 4 available at 18+
 
@@ -24,8 +24,8 @@
 
 ## Main pages
 - [Exotic Car Rental — LA, Phoenix, Miami & SF](https://gkhtexotics.com/)
-- [Exotic & Luxury Car Rental Fleet — 95 Vehicles](https://gkhtexotics.com/fleet)
-- [Arizona fleet (Phoenix & Scottsdale) — 35 vehicles](https://gkhtexotics.com/fleet/az)
+- [Exotic & Luxury Car Rental Fleet — 94 Vehicles](https://gkhtexotics.com/fleet)
+- [Arizona fleet (Phoenix & Scottsdale) — 34 vehicles](https://gkhtexotics.com/fleet/az)
 - [Los Angeles fleet — 42 vehicles](https://gkhtexotics.com/fleet/la)
 - [Miami fleet — 14 vehicles](https://gkhtexotics.com/fleet/miami)
 - [San Francisco fleet — 4 vehicles](https://gkhtexotics.com/fleet/sf)
@@ -73,7 +73,6 @@
 - [Mercedes-Benz S580 Graphite Rental — Phoenix, AZ](https://gkhtexotics.com/cars/az-cb-mercedes-s580-graphite)
 - [Aston Martin Vantage Rental — Phoenix, AZ](https://gkhtexotics.com/cars/az-dl-aston-martin-vantage)
 - [BMW M4 Competition (Manual) Rental — Phoenix, AZ](https://gkhtexotics.com/cars/az-dl-bmw-m4-competition)
-- [McLaren 600LT Spider Rental Scottsdale — $1,449/day](https://gkhtexotics.com/cars/az-dl-mclaren-600lt-spider)
 - [Mercedes-AMG G63 Rental — Phoenix, AZ](https://gkhtexotics.com/cars/az-dl-mercedes-g63-amg)
 - [BMW M4 Rental — Phoenix & Scottsdale, AZ](https://gkhtexotics.com/cars/az-gkht-bmw-m4)
 - [Mercedes-Benz S580 Rental — Phoenix, AZ](https://gkhtexotics.com/cars/az-mercedes-benz-s580)
