@@ -375,7 +375,7 @@ function render(){
     if (st === 'run') running = r;
     let c = {cost:0,ac:0,conv:0}, l = 0;
     if (st !== 'next') { for (const x of D.ads) if (x[1] === 'Arizona' && x[0] >= r.start && x[0] <= r.end) { c.cost += x[2]; c.ac += x[4]; c.conv += x[5]; } for (const x of D.leads) if (x[0] >= r.start && x[0] <= r.end) l++; }
-    return '<tr' + (st === 'next' ? '' : ' class="click" data-round="' + r.n + '"') + '><td><b>' + r.n + '.</b> ' + esc(r.name) + (st === 'run' ? '<span class="pill run">running</span>' : st === 'done' ? '<span class="pill">done</span>' : '<span class="pill">upcoming</span>') + '</td><td>' + short(r.start) + ' – ' + short(r.end) + '</td>' +
+    return '<tr' + (st === 'next' ? '' : ' class="click" data-round="' + esc(r.n) + '"') + '><td><b>' + esc(r.n) + '.</b> ' + esc(r.name) + (st === 'run' ? '<span class="pill run">running</span>' : st === 'done' ? '<span class="pill">done</span>' : '<span class="pill">upcoming</span>') + '</td><td>' + short(r.start) + ' – ' + short(r.end) + '</td>' +
       (st === 'next' ? '<td>—</td><td>—</td><td>—</td><td>—</td>' : '<td>' + money(c.cost) + '</td><td>' + int(c.ac) + '</td><td>' + int(c.conv) + '</td><td>' + int(l) + '</td>') + '</tr>';
   }).join('') + '</tbody>';
   $('#roundpill').textContent = running ? 'Round ' + running.n + ' of 4 running' : 'between rounds';
@@ -384,7 +384,7 @@ function render(){
   // leads
   const L = D.leads.filter(r => r[0] >= R.from && r[0] <= R.to).slice().reverse();
   $('#leadtbl').innerHTML = '<thead><tr><th>Date</th><th style="text-align:left">How</th><th style="text-align:left">About</th></tr></thead><tbody>' +
-    (L.length ? L.map(r => '<tr class="click" data-day="' + r[0] + '"><td>' + short(r[0]) + '</td><td style="text-align:left">' + (r[1] === 'call' ? 'Call' : r[1] === 'email' ? 'Email' : 'Text') + '</td><td style="text-align:left;white-space:normal">' + esc(r[2]) + '</td></tr>').join('') : '<tr><td colspan="3" style="text-align:left;color:var(--mut)">None in these dates.</td></tr>') + '</tbody>';
+    (L.length ? L.map(r => '<tr class="click" data-day="' + esc(r[0]) + '"><td>' + esc(short(r[0])) + '</td><td style="text-align:left">' + (r[1] === 'call' ? 'Call' : r[1] === 'email' ? 'Email' : 'Text') + '</td><td style="text-align:left;white-space:normal">' + esc(r[2]) + '</td></tr>').join('') : '<tr><td colspan="3" style="text-align:left;color:var(--mut)">None in these dates.</td></tr>') + '</tbody>';
 
   // changes
   const C = D.changes.filter(r => r[0] >= R.from && r[0] <= R.to).slice().reverse();
@@ -439,7 +439,7 @@ function drawChart(){
 
 function kwRows(ms, camp){ const t = {}; for (const m of ms) for (const r of (D.kw[m] || [])) { if (camp && r[2] !== camp) continue; const k = r[0] + '|' + r[1] + '|' + r[2]; const x = t[k] || (t[k] = [r[0], r[1], r[2], 0, 0, 0, 0]); x[3] += r[3]; x[4] += r[4]; x[5] += r[5]; x[6] += r[6]; } return Object.values(t).sort((a,b) => b[4]-a[4] || b[3]-a[3]); }
 function stRows(ms, camp){ const t = {}; for (const m of ms) for (const r of (D.terms[m] || [])) { if (camp && r[1] !== camp) continue; const k = r[0] + '|' + r[1]; const x = t[k] || (t[k] = [r[0], r[1], 0, 0, 0, 0]); x[2] += r[2]; x[3] += r[3]; x[4] += r[4]; x[5] += r[5]; } return Object.values(t).sort((a,b) => b[3]-a[3] || b[2]-a[2]); }
-function kwTable(rows){ return '<thead><tr><th>Keyword</th><th>Match</th><th>Campaign</th><th>Shown</th><th>Clicks</th><th>Spend</th><th>Per click</th><th>Tracked leads</th></tr></thead><tbody>' + (rows.length ? rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + esc(r[2]) + '</td><td>' + int(r[3]) + '</td><td>' + int(r[5]) + '</td><td>' + money(r[4]) + '</td><td>' + (r[5] ? money(r[4]/r[5]) : '—') + '</td><td>' + int(r[6]) + '</td></tr>').join('') : '<tr><td colspan="8" style="text-align:left;color:var(--mut)">Nothing saved for these dates.</td></tr>') + '</tbody>'; }
+function kwTable(rows){ return '<thead><tr><th>Keyword</th><th>Match</th><th>Campaign</th><th>Shown</th><th>Clicks</th><th>Spend</th><th>Per click</th><th>Tracked leads</th></tr></thead><tbody>' + (rows.length ? rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + int(r[3]) + '</td><td>' + int(r[5]) + '</td><td>' + money(r[4]) + '</td><td>' + (r[5] ? money(r[4]/r[5]) : '—') + '</td><td>' + int(r[6]) + '</td></tr>').join('') : '<tr><td colspan="8" style="text-align:left;color:var(--mut)">Nothing saved for these dates.</td></tr>') + '</tbody>'; }
 function stTable(rows){ return '<thead><tr><th>Search</th><th>Campaign</th><th>Shown</th><th>Clicks</th><th>Spend</th><th>Tracked leads</th></tr></thead><tbody>' + (rows.length ? rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + int(r[2]) + '</td><td>' + int(r[4]) + '</td><td>' + money(r[3]) + '</td><td>' + int(r[5]) + '</td></tr>').join('') : '<tr><td colspan="6" style="text-align:left;color:var(--mut)">Nothing saved for these dates.</td></tr>') + '</tbody>'; }
 function mini(items){ return '<div class="mini">' + items.map(i => '<div><span class="mono">' + i[0] + '</span><b>' + i[1] + '</b></div>').join('') + '</div>'; }
 function openModal(html){ $('#mbody').innerHTML = html; $('#modal').hidden = false; $('#modal').scrollTop = 0; }
@@ -462,7 +462,7 @@ function campDetail(name){
   const a = agg(R.from, R.to); const c = a.camp[name] || {cost:0,ai:0,ac:0,conv:0};
   let h = '<h2>' + esc(name) + ' campaign</h2><p class="sub">' + nice(R.from) + ' – ' + nice(R.to) + ' · daily budget ' + (D.budget[name] ? money(D.budget[name]) : '—') + '</p>' + mini([['Spend', money(c.cost)], ['Clicks', int(c.ac)], ['Per click', c.ac ? money(c.cost/c.ac) : '—'], ['Tracked leads', int(c.conv)]]);
   const days = D.ads.filter(r => r[1] === name && r[0] >= R.from && r[0] <= R.to).slice().reverse();
-  h += '<h3>Day by day</h3><div class="scroll"><table><thead><tr><th>Day</th><th>Spend</th><th>Shown</th><th>Clicks</th><th>Click rate</th><th>Per click</th><th>Tracked leads</th></tr></thead><tbody>' + (days.length ? days.map(r => '<tr class="click" data-day="' + r[0] + '"><td>' + short(r[0]) + '</td><td>' + money(r[2]) + '</td><td>' + int(r[3]) + '</td><td>' + int(r[4]) + '</td><td>' + (r[3] ? pct(r[4]/r[3]) : '—') + '</td><td>' + (r[4] ? money(r[2]/r[4]) : '—') + '</td><td>' + int(r[5]) + '</td></tr>').join('') : '<tr><td colspan="7" style="text-align:left;color:var(--mut)">No activity in these dates.</td></tr>') + '</tbody></table></div>';
+  h += '<h3>Day by day</h3><div class="scroll"><table><thead><tr><th>Day</th><th>Spend</th><th>Shown</th><th>Clicks</th><th>Click rate</th><th>Per click</th><th>Tracked leads</th></tr></thead><tbody>' + (days.length ? days.map(r => '<tr class="click" data-day="' + esc(r[0]) + '"><td>' + esc(short(r[0])) + '</td><td>' + money(r[2]) + '</td><td>' + int(r[3]) + '</td><td>' + int(r[4]) + '</td><td>' + (r[3] ? pct(r[4]/r[3]) : '—') + '</td><td>' + (r[4] ? money(r[2]/r[4]) : '—') + '</td><td>' + int(r[5]) + '</td></tr>').join('') : '<tr><td colspan="7" style="text-align:left;color:var(--mut)">No activity in these dates.</td></tr>') + '</tbody></table></div>';
   const kms = Object.keys(D.kw || {}).filter(m => m + '-01' <= R.to && lastOfMonth(m) >= R.from).sort();
   const tms = Object.keys(D.terms || {}).filter(m => m + '-01' <= R.to && lastOfMonth(m) >= R.from).sort();
   h += '<h3>Keywords' + (kms.length ? ' · ' + kms.map(monthName).join(' + ') : '') + '</h3><div class="scroll xscroll"><table>' + kwTable(kwRows(kms, name)) + '</table></div>';
@@ -473,7 +473,7 @@ function histDetail(kind, key){
   const src = D[kind]; const ms = Object.keys(src).sort();
   let h = '<h2>' + esc(key) + '</h2><p class="sub">' + (kind === 'queries' ? 'Google search' : 'Page on gkhtexotics.com') + ' · month by month (free search only)</p>';
   h += '<table><thead><tr><th>Month</th><th>Clicks</th><th>Times shown</th><th>Click rate</th><th>Average position</th></tr></thead><tbody>' + ms.map(m => { const r = (src[m] || []).find(x => x[0] === key); return '<tr><td>' + monthName(m) + '</td>' + (r ? '<td>' + int(r[1]) + '</td><td>' + int(r[2]) + '</td><td>' + (r[2] ? pct(r[1]/r[2]) : '—') + '</td><td>' + r[3].toFixed(1) + '</td>' : '<td colspan="4" style="color:var(--mut)">not in the top list that month</td>') + '</tr>'; }).join('') + '</tbody></table>';
-  if (kind === 'pages') h += '<p class="note"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gkhtexotics.com' + esc(key) + '">Open this page</a></p>';
+  if (kind === 'pages') h += '<p class="note"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gkhtexotics.com' + (String(key).charAt(0) === '/' ? esc(key) : '/') + '">Open this page</a></p>';
   else h += '<p class="note">Position 1 to 10 is the first page of Google. A search that is shown a lot with few clicks usually needs a better title, or sits too low on the page.</p>';
   openModal(h);
 }

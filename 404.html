@@ -41,7 +41,10 @@
       else if (!to && /\/$/.test(p) && p !== '/') to = p.replace(/\/+$/, '');
       /* URLs are case-sensitive here and every real page is lowercase. */
       if (!to && p !== p.toLowerCase()) to = p.toLowerCase();
-      if (to && to !== p) window.location.replace(to + s + h);
+      /* Only ever forward to a path on this site: collapse leading slashes and
+         backslashes so "//other-site" can never become the destination. */
+      if (to) to = to.replace(/^[\/\\]+/, '/');
+      if (to && to !== p && /^\/(?![\/\\])/.test(to)) window.location.replace(to + s + h);
     })();
   </script>
   <style>
