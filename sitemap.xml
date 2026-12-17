@@ -126,11 +126,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gkhtexotics.com/cars/az-bl-lamborghini-urus</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://gkhtexotics.com/cars/az-bl-mercedes-amg-gt63</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -166,7 +161,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://gkhtexotics.com/cars/az-bl-lamborghini-urus-2025</loc>
+    <loc>https://gkhtexotics.com/cars/az-dl-lamborghini-urus-2025</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
