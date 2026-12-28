@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GKHT Quotes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/app-quotes.webmanifest">
+<link rel="apple-touch-icon" href="/app-quotes-180.png">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#0a0a0a">
 <title>Quote Calculator — GKHT Exotics</title>
@@ -67,12 +74,50 @@ textarea{min-height:230px;resize:vertical;line-height:1.5;font-size:.95rem}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--txt);color:#000;border-radius:6px;padding:10px 16px;font-weight:600;font-size:.9rem;z-index:50;max-width:92vw}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.big .v{font-size:1.3rem}}
+
+/* ---------- phone and home-screen app ---------- */
+.tabbar,.ico,.gicon,.sum{display:none}
+.tabbar svg,.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px),(display-mode:standalone){
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{-webkit-tap-highlight-color:transparent}
+button,.btn,.tabbar,header.top,.mono{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.wrap{padding:0 max(16px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);flex-wrap:nowrap;align-items:center;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header.top h1{font-size:1.25rem;margin:0}header.top .mono,.xlink{display:none!important}header.top .row{flex-wrap:nowrap;gap:0}header.top>div:last-child{margin-right:-10px}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--mut);padding:0;border-radius:10px}
+.ico:active,.tabbar button:active{color:var(--txt)}
+.ico.spin svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#101010;border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.tabbar button{flex:1;min-width:0;min-height:48px;border:0;background:none;color:#8f8f8f;font-family:inherit;font-size:.7rem;font-weight:500;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
+.tabbar button.on{color:var(--acc)}
+input,select,textarea{font-size:16px!important}
+section{border-radius:14px;padding:16px 14px;margin-bottom:12px}
+.btn{border-radius:10px}.btn.chip{border-radius:99px}
+input,select,textarea{border-radius:10px!important}
+#gate{min-height:100dvh}.gatebox{background:none;border:0}
+.gicon{display:block;width:76px;height:76px;border-radius:18px;margin:0 auto 18px;border:1px solid var(--line)}
+.gatebox>.mono{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ico.spin svg{animation:none}}
+@media (max-width:760px),(display-mode:standalone){
+#t-calc,#t-log,#lock{display:none}
+#carlist{max-height:none;border:0;margin:10px -4px 0}.car{padding:13px 4px}
+#cities{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px;scrollbar-width:none}#cities .btn{flex:none}
+.save{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:25;background:#161616;border-top:1px solid var(--line);padding:9px 16px;flex-wrap:nowrap}
+.sum{display:block;flex:1;min-width:0;line-height:1.25}.sum b{display:block;font-size:1.12rem}.sum span{font-size:.82rem;color:var(--up)}
+.save #fresh{display:none}#v-calc.has{padding-bottom:70px}
+body.kb .tabbar,body.kb .save{display:none}
+#toast{bottom:calc(140px + env(safe-area-inset-bottom));white-space:nowrap}
+.stats div{border-radius:12px}.big>div{border-radius:12px}
+}
 </style>
 </head>
 <body>
 <main>
 <div id="gate">
   <form class="gatebox" id="gateform" autocomplete="off">
+    <img class="gicon" src="/app-quotes-192.png" alt="" width="76" height="76">
     <div class="mono">GKHT Exotics</div>
     <h1>Quote Calculator</h1>
     <p>Enter your PIN to continue.</p>
@@ -84,12 +129,14 @@ textarea{min-height:230px;resize:vertical;line-height:1.5;font-size:.95rem}
 
 <div id="app" class="wrap" hidden>
   <header class="top">
-    <div><div class="mono">GKHT Exotics</div><h1>Quote Calculator</h1></div>
+    <div><div class="mono">GKHT Exotics</div><h1 id="ttl">Quote Calculator</h1></div>
     <div class="row">
       <button class="btn on" id="t-calc" type="button">Calculator</button>
       <button class="btn" id="t-log" type="button">Quote log</button>
-      <a class="btn" href="/analytics">Analytics</a>
+      <a class="btn xlink" href="/analytics">Analytics</a>
       <button class="btn" id="lock" type="button">Lock</button>
+      <button class="ico" id="ref" type="button" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
+      <button class="ico" id="lock2" type="button" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
     </div>
   </header>
 
@@ -163,6 +210,7 @@ textarea{min-height:230px;resize:vertical;line-height:1.5;font-size:.95rem}
           <div class="f" style="margin-top:12px"><div><label class="l" for="pron">Partner message says</label><select id="pron"><option value="his">his insurance</option><option value="her">her insurance</option><option value="their">their insurance</option></select></div></div>
         </section>
         <div class="save row">
+          <div class="sum"><b id="s-total"></b><span id="s-mine"></span></div>
           <button class="btn main" id="save" type="button">Save to log</button>
           <button class="btn" id="fresh" type="button">New quote</button>
         </div>
@@ -181,6 +229,7 @@ textarea{min-height:230px;resize:vertical;line-height:1.5;font-size:.95rem}
       <button class="btn" id="csv" type="button" style="margin-top:12px">Download as spreadsheet (CSV)</button>
     </section>
   </div>
+  <nav class="tabbar" aria-label="App"><button type="button" data-tab="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>Quote</button><button type="button" data-tab="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</button><button type="button" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Log</button></nav>
 </div>
 </main>
 <div id="toast" role="status" hidden></div>
@@ -275,7 +324,9 @@ async function unlock(pin) {
   $('#go').disabled = false;
 }
 $('#gateform').addEventListener('submit', e => { e.preventDefault(); const v = $('#pin').value.trim(); if (v) unlock(v); });
-$('#lock').addEventListener('click', () => { try { sessionStorage.removeItem('gkht_pin'); sessionStorage.removeItem('gkht_an'); } catch (e) {} location.reload(); });
+$('#pin').addEventListener('input', () => { if ($('#pin').value.length === 4) $('#gateform').requestSubmit(); });
+$('#lock2').addEventListener('click', () => $('#lock').click());
+$('#lock').addEventListener('click', () => { try { sessionStorage.removeItem('gkht_pin'); sessionStorage.removeItem('gkht_an'); } catch (e) {} dirty = false; location.reload(); });
 
 function begin() {
   const cs = ['Arizona','Los Angeles','Miami','San Francisco'].filter(c => DB.rates.some(r => r.city === c));
@@ -283,7 +334,7 @@ function begin() {
   $('#cities').addEventListener('click', e => { const b = e.target.closest('[data-city]'); if (!b) return; city = b.dataset.city; $('#partner').value = ''; cars(); });
   $('#mtabs').innerHTML = [['client','To client'],['partner','To partner'],['group','Group chat'],['follow','Follow-up']].map(t => '<button type="button" class="btn chip" data-m="' + t[0] + '">' + t[1] + '</button>').join('');
   $('#mtabs').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mtab = b.dataset.m; message(); } });
-  cars(); log();
+  cars(); log(); view('calc'); undraft();
 }
 function cars() {
   const ps = [...new Set(DB.rates.filter(r => !city || r.city === city).map(r => r.p))], cur = $('#partner').value;
@@ -303,17 +354,17 @@ function pick(r) {
   S = Object.assign({partner: r.p, city: r.city, car: r.car, unit: r.unit, minAge: r.age, kind: p.kind, base: {pr: r.pr, cr: r.cr, dep: r.dep}, client: '', phone: '', age: '', start: '', end: '', pron: 'his',
     name: r.car.replace(/\s*\([^)]*\)/g, '').trim()}, std(r), keep);
   S.units = keep.units || Math.max(p.min, r.unit === 'hour' ? 4 : 1); edits = {}; dirty = true;
-  show(); $('#units').focus({preventScroll: true});
+  show(); window.scrollTo(0, 0); if (!matchMedia('(pointer:coarse)').matches) $('#units').focus({preventScroll: true});
 }
 function fill() { FIELDS.forEach(k => { const e = $('#' + k); if (e !== document.activeElement || k === 'units') e.value = S[k] === undefined || S[k] === null ? '' : S[k]; }); }
 function show() {
-  const on = !!S; $('#picker').hidden = on; $('#picked').hidden = !on; $('#form').hidden = !on; $('#out').hidden = !on; $('#pnote').innerHTML = '';
+  const on = !!S; $('#picker').hidden = on; $('#picked').hidden = !on; $('#form').hidden = !on; $('#out').hidden = !on; $('#v-calc').classList.toggle('has', on); $('#pnote').innerHTML = '';
   $('#editing').hidden = !curId; if (curId) $('#editing').textContent = 'You are editing a saved quote. "Save changes" updates it in the log.';
   $('#save').textContent = curId ? 'Save changes' : 'Save to log';
   if (!on) { cars(); return; }
   $('#picked').className = 'picked';
   $('#picked').innerHTML = '<div><b>' + esc(S.car) + '</b><small>' + esc(S.partner) + ' · ' + esc(S.city) + ' · minimum age ' + esc(S.minAge) + '</small></div><button type="button" class="btn" id="change">Change</button>';
-  $('#change').addEventListener('click', () => { $('#picker').hidden = false; $('#picked').hidden = true; cars(); $('#find').focus(); });
+  $('#change').addEventListener('click', () => { $('#picker').hidden = false; $('#picked').hidden = true; cars(); if (!matchMedia('(pointer:coarse)').matches) $('#find').focus(); });
   const p = P(S.partner); if (p.note) $('#pnote').innerHTML = '<div class="note">' + esc(p.note) + '</div>';
   const U = S.unit === 'hour' ? 'hour' : 'day';
   $('#unitsl').textContent = U === 'hour' ? 'Hours' : 'Days'; $('#crl').textContent = 'Client pays per ' + U; $('#prl').textContent = "Partner's rate per " + U;
@@ -344,6 +395,7 @@ function update() {
     $('#deal').innerHTML = '<div class="note bad" style="margin:0 0 12px">The longer-rental price is still on, but this rental is too short for it. Press "Reset to standard prices".</div>';
   } else $('#deal').innerHTML = S.off ? '<div class="note" style="margin:0 0 12px">' + S.off + '% partner discount applied.</div>' : '';
   $('#o-total').textContent = '~' + usd(c.total); $('#o-mine').textContent = usd(c.mine); $('#o-minel').textContent = own ? 'Rental income' : 'My commission';
+  $('#s-total').textContent = '~' + usd(c.total); $('#s-mine').textContent = usd(c.mine) + (own ? ' income' : ' commission');
   $('#o-mine').style.color = c.mine < 0 ? 'var(--down)' : '';
   const D = [], add = (a, b, k) => D.push('<dt' + (k ? ' class="t"' : '') + '>' + a + '</dt><dd' + (k ? ' class="t"' : '') + '>' + b + '</dd>');
   add('Rental: ' + usd(c.cr) + ' x ' + cnt(c.n, U), usd(c.gross)); if (c.disc) add('Discount', '-' + usd(c.disc)); if (c.fee) add('Delivery or other fees', usd(c.fee));
@@ -361,14 +413,18 @@ function update() {
   $('#agewarn').innerHTML = a && m && a < m ? '<div class="note bad">Driver is ' + a + '. This car is listed at ' + esc(S.minAge) + ', so check with the partner first.</div>' : '';
   message();
 }
+function grow() { const t = $('#mtext'); t.style.height = 'auto'; if (t.scrollHeight) t.style.height = t.scrollHeight + 4 + 'px'; }
+/* Keeps an unfinished quote on this device for 12 hours, in case the phone closes the app. Shown only after the PIN. */
+function draft() { try { if (S && dirty) localStorage.setItem('gkht_draft', JSON.stringify({t: Date.now(), S: S, edits: edits, id: curId, st: curStatus})); else localStorage.removeItem('gkht_draft'); } catch (e) {} }
+function undraft() { try { const d = JSON.parse(localStorage.getItem('gkht_draft') || 'null'); if (!d || !d.S || Date.now() - d.t > 432e5) return; S = d.S; edits = d.edits || {}; curId = d.id || ''; curStatus = d.st || 'Quoted'; dirty = true; show(); toast('Picked up where you left off'); } catch (e) {} }
 const GEN = {client: clientMsg, partner: partnerMsg, group: groupMsg, follow: followMsg};
 function message() {
   document.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mtab); b.setAttribute('aria-pressed', b.dataset.m === mtab); });
   const fresh = GEN[mtab](S), ed = edits[mtab];
-  $('#mtext').value = ed ? ed.text : fresh; $('#mreset').hidden = !ed;
+  $('#mtext').value = ed ? ed.text : fresh; $('#mreset').hidden = !ed; grow(); draft();
   $('#mreset').textContent = ed && ed.from !== fresh ? 'Prices changed. Rewrite message' : 'Undo my edits';
 }
-$('#mtext').addEventListener('input', () => { edits[mtab] = {text: $('#mtext').value, from: GEN[mtab](S)}; dirty = true; $('#mreset').hidden = false; $('#mreset').textContent = 'Undo my edits'; });
+$('#mtext').addEventListener('input', () => { grow(); edits[mtab] = {text: $('#mtext').value, from: GEN[mtab](S)}; dirty = true; draft(); $('#mreset').hidden = false; $('#mreset').textContent = 'Undo my edits'; });
 $('#mreset').addEventListener('click', () => { delete edits[mtab]; dirty = true; message(); });
 $('#pron').addEventListener('change', () => { if (S) { S.pron = $('#pron').value; dirty = true; update(); } });
 $('#copy').addEventListener('click', async () => {
@@ -380,20 +436,21 @@ $('#save').addEventListener('click', async () => {
   const c = calc(S), b = $('#save'); b.disabled = true; b.textContent = 'Saving…';
   try {
     const j = await api({action:'save', quote: {id: curId, status: curStatus, client: S.client, city: S.city, partner: S.partner, car: S.car, len: cnt(c.n, S.unit), total: c.total, mine: c.mine, state: Object.assign({}, S, {edits: edits})}});
-    curId = j.id; DB.quotes = j.quotes; dirty = false; log(); toast('Saved to the log');
+    curId = j.id; DB.quotes = j.quotes; dirty = false; draft(); log(); toast('Saved to the log');
   } catch (e) { toast('Not saved. Check your connection and try again'); }
   b.disabled = false; show();
 });
-$('#fresh').addEventListener('click', () => { if (dirty && S && !confirm('Start a new quote? This one has changes that are not saved.')) return; S = null; curId = ''; curStatus = 'Quoted'; edits = {}; dirty = false; $('#find').value = ''; show(); window.scrollTo(0, 0); });
+$('#fresh').addEventListener('click', () => { if (dirty && S && !confirm('Start a new quote? This one has changes that are not saved.')) return; S = null; curId = ''; curStatus = 'Quoted'; edits = {}; dirty = false; draft(); $('#find').value = ''; show(); window.scrollTo(0, 0); });
 addEventListener('beforeunload', e => { if (dirty && S) e.preventDefault(); });
 
-function view(v) { ['calc','log'].forEach(k => { $('#v-' + k).hidden = k !== v; $('#t-' + k).classList.toggle('on', k === v); }); window.scrollTo(0, 0); }
+function view(v) { ['calc','log'].forEach(k => { $('#v-' + k).hidden = k !== v; $('#t-' + k).classList.toggle('on', k === v); });
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === v)); $('#ttl').textContent = v === 'log' ? 'Quote Log' : 'Quote Calculator'; if (v === 'calc' && S) grow(); window.scrollTo(0, 0); }
 $('#t-calc').addEventListener('click', () => view('calc')); $('#t-log').addEventListener('click', () => { log(); view('log'); });
 const dt = v => { const d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); };
 function shown() { const q = $('#lfind').value.trim().toLowerCase(), st = $('#lstat').value; return DB.quotes.filter(x => (!st || x.status === st) && (!q || (x.client + ' ' + x.car + ' ' + x.partner + ' ' + x.city + ' ' + (x.state && x.state.phone || '')).toLowerCase().includes(q))); }
 function log() {
   const Q = DB.quotes, bk = Q.filter(x => x.status === 'Booked'), op = Q.filter(x => x.status === 'Quoted'), done = bk.length + Q.filter(x => x.status === 'Lost').length, sum = a => a.reduce((t, x) => t + x.mine, 0);
-  $('#stats').innerHTML = [['Quotes saved', Q.length], ['Booked', bk.length + (done ? ' (' + Math.round(bk.length / done * 100) + '% of decided)' : '')], ['Commission booked', usd(sum(bk))], ['Commission still open', usd(sum(op))]].map(x => '<div><span class="mono">' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
+  $('#stats').innerHTML = [['Quotes saved', Q.length], ['Booked', bk.length + (done ? ' (' + Math.round(bk.length / done * 100) + '% won)' : '')], ['Commission booked', usd(sum(bk))], ['Commission still open', usd(sum(op))]].map(x => '<div><span class="mono">' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
   $('#loglist').innerHTML = shown().map(x => {
     const old = x.status === 'Quoted' && Date.now() - new Date(x.saved) > 1728e5;
     return '<div class="q"><div><button type="button" class="nm" data-open="' + esc(x.id) + '">' + esc(x.client || 'No name') + ' · ' + esc(x.car) + '</button>' + (old ? '<span class="tag">follow up</span>' : '') + '<br><small>' + esc(dt(x.saved)) + ' · ' + esc(x.len) + ' · ' + esc(x.partner) + ' · ' + esc(x.city) + '</small></div><div class="n">' + usd(x.total) + '<br><small>' + usd(x.mine) + ' mine</small></div><div class="row"><select aria-label="Status for ' + esc(x.client || x.car) + '" data-st="' + esc(x.id) + '">' + ['Quoted','Booked','Lost'].map(s => '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select><button type="button" class="btn" data-rm="' + esc(x.id) + '" style="min-height:34px;padding:5px 10px">Remove</button></div></div>';
@@ -411,8 +468,19 @@ async function status(id, st) { try { DB.quotes = (await api({action:'status', i
 $('#csv').addEventListener('click', () => {
   const q = v => { v = String(v === undefined || v === null ? '' : v); if (/^[=+\-@]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
   const rows = [['Saved','Status','Client','Phone or note','City','Partner','Car','Length','Client total','My commission']].concat(shown().map(x => [dt(x.saved), x.status, x.client, x.state && x.state.phone, x.city, x.partner, x.car, x.len, x.total, x.mine]));
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], {type:'text/csv'})); a.download = 'gkht-quotes.csv'; a.click();
+  const file = new File(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], 'gkht-quotes.csv', {type:'text/csv'});
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [file]})) { navigator.share({files: [file]}).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = 'gkht-quotes.csv'; a.click();
 });
+/* ---------- app behaviour ---------- */
+document.querySelector('.tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; const t = b.dataset.tab; if (t === 'new') { view('calc'); $('#fresh').click(); } else { if (t === 'log') log(); view(t); } });
+let last = Date.now();
+async function refresh(quiet) { if (!DB) return; const r = $('#ref'); r.classList.add('spin'); try { DB = (await api({action:'calc'})).data; last = Date.now(); cars(); log(); if (!quiet) toast('Up to date'); } catch (e) { if (!quiet) toast('Could not refresh. Check your connection'); } r.classList.remove('spin'); }
+$('#ref').addEventListener('click', () => refresh());
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 6e5) refresh(true); });
+const typing = e => /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && matchMedia('(pointer:coarse)').matches;
+document.addEventListener('focusin', e => { if (typing(e)) document.body.classList.add('kb'); });
+document.addEventListener('focusout', () => document.body.classList.remove('kb'));
 (function () { let p = ''; try { p = sessionStorage.getItem('gkht_pin') || ''; } catch (e) {} if (p) unlock(p); else $('#pin').focus(); })();
 </script>
 </body>

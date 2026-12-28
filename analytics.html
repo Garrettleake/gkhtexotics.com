@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GKHT Stats">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/app-analytics.webmanifest">
+<link rel="apple-touch-icon" href="/app-analytics-180.png">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#0a0a0a">
 <title>Analytics — GKHT Exotics</title>
@@ -80,12 +87,51 @@ tr.click:hover td,li.click:hover{background:#1b1b1b}
 footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.two section{margin-bottom:16px}.twowrap{margin-bottom:0}}
 @media(max-width:480px){.kpi .v{font-size:1.25rem}th,td{padding:6px 5px;font-size:.78rem}th:first-child,td:first-child{min-width:150px}}
+
+/* ---------- phone and home-screen app ---------- */
+.tabbar,.ico,.gicon,.sum{display:none}
+.tabbar svg,.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px),(display-mode:standalone){
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{-webkit-tap-highlight-color:transparent}
+button,.btn,.tabbar,header.top,.mono{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.wrap{padding:0 max(16px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);flex-wrap:nowrap;align-items:center;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header.top h1{font-size:1.25rem;margin:0}header.top .mono,.xlink{display:none!important}header.top .row{flex-wrap:nowrap;gap:0}header.top>div:last-child{margin-right:-10px}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--mut);padding:0;border-radius:10px}
+.ico:active,.tabbar button:active{color:var(--txt)}
+.ico.spin svg{animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#101010;border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.tabbar button{flex:1;min-width:0;min-height:48px;border:0;background:none;color:#8f8f8f;font-family:inherit;font-size:.7rem;font-weight:500;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
+.tabbar button.on{color:var(--acc)}
+input,select,textarea{font-size:16px!important}
+section{border-radius:14px;padding:16px 14px;margin-bottom:12px}
+.btn{border-radius:10px}.btn.chip{border-radius:99px}
+input,select,textarea{border-radius:10px!important}
+#gate{min-height:100dvh}.gatebox{background:none;border:0}
+.gicon{display:block;width:76px;height:76px;border-radius:18px;margin:0 auto 18px;border:1px solid var(--line)}
+.gatebox>.mono{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ico.spin svg{animation:none}}
+@media (max-width:760px),(display-mode:standalone){
+#lock,#updated{display:none!important}
+#updated2{display:block!important}
+#presets{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px;scrollbar-width:none}#presets .btn{flex:none;border-radius:99px;min-height:38px;padding:7px 15px}
+.bar select,.bar input[type=date]{min-height:42px}
+.kpi{border-radius:14px}.kpi .v{white-space:normal}
+.two{gap:12px;grid-template-columns:minmax(0,1fr)}section{min-width:0}
+#go{background:var(--acc);border-radius:10px;min-height:44px}
+[data-sec]{scroll-margin-top:calc(70px + env(safe-area-inset-top))}
+#modal{padding:calc(14px + env(safe-area-inset-top)) 10px calc(90px + env(safe-area-inset-bottom))}.mbox{border-radius:16px}
+}
+@media (max-width:760px){.range2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.range2 .mono{display:none}.range2 #month{grid-column:1/-1}.range2 input{width:100%;min-width:0}}
 </style>
 </head>
 <body>
 
 <div id="gate">
   <form class="gatebox" id="gateform" autocomplete="off">
+    <img class="gicon" src="/app-analytics-192.png" alt="" width="76" height="76">
     <div class="mono">GKHT Exotics</div>
     <h1>Analytics</h1>
     <p>Enter your PIN to continue.</p>
@@ -101,15 +147,17 @@ footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
       <div class="mono">GKHT Exotics</div>
       <h1>Analytics</h1>
     </div>
-    <div style="text-align:right">
-      <div class="mono" id="updated"></div>
-      <a class="btn" href="/calculator" style="display:inline-block;margin-top:6px;text-decoration:none">Quote calculator</a>
+    <div style="text-align:right;white-space:nowrap">
+      <div class="mono" id="updated" style="white-space:normal"></div>
+      <a class="btn xlink" href="/calculator" style="display:inline-block;margin-top:6px;text-decoration:none">Quote calculator</a>
       <button class="btn" id="lock" style="margin-top:6px">Lock</button>
+      <button class="ico" id="ref" type="button" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg></button>
+      <button class="ico" id="lock2" type="button" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
     </div>
   </header>
 
-  <div class="bar" id="presets"></div>
-  <div class="bar">
+  <div class="bar" id="presets" data-sec="top"></div>
+  <div class="bar range2">
     <span class="mono">Month</span>
     <select id="month" aria-label="Pick a month"></select>
     <span class="mono" style="margin-left:6px">From</span>
@@ -129,7 +177,7 @@ footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
     <div id="chart"></div>
   </section>
 
-  <section>
+  <section data-sec="ads">
     <h2>Google Ads by campaign <span class="hint">tap a campaign for its days, keywords and searches</span></h2>
     <p class="sub">Account 922-274-3133. A tracked lead is a phone or text tap on the site, a booking form, or a call from the ad's call button.</p>
     <div class="xscroll"><table id="adstbl"></table></div>
@@ -153,7 +201,7 @@ footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
     </section>
 
   <div class="two twowrap">
-    <section>
+    <section data-sec="leads">
       <h2>New people who called or texted</h2>
       <p class="sub">First contact on the business line. Sellers, partners and spam are left out. No names or numbers are stored here.</p>
       <div class="scroll"><table id="leadtbl"></table></div>
@@ -166,7 +214,7 @@ footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
   </div>
 
   <div class="two twowrap">
-    <section>
+    <section data-sec="search">
       <h2>Top Google searches <span class="hint">tap for month-by-month history</span></h2>
       <p class="sub" id="qsub"></p>
       <div class="scroll"><table id="qtbl"></table></div>
@@ -178,16 +226,18 @@ footer{color:var(--mut);font-size:.76rem;margin-top:22px;text-align:center}
     </section>
   </div>
 
-  <section>
+  <section data-sec="days">
     <h2>Every day in this range <span class="hint">tap a day for everything that happened</span></h2>
     <p class="sub">Free search numbers come from Google Search Console; the last two days are still filling in.</p>
     <div class="scroll xscroll"><table id="daytbl"></table></div>
   </section>
 
+  <p class="note" id="updated2" style="display:none;text-align:center"></p>
   <footer>
     Website visits here are clicks from Google (free search + ads). Full page-view tracking is not installed on the site yet.<br>
     Private page. Not linked from the site and hidden from search engines.
   </footer>
+  <nav class="tabbar" aria-label="Sections"><button type="button" data-tab="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Overview</button><button type="button" data-tab="ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5L7 10zM18.5 9a4 4 0 0 1 0 6"/></svg>Ads</button><button type="button" data-tab="leads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Leads</button><button type="button" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Search</button><button type="button" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>Days</button></nav>
 </div>
 
 <div id="modal" hidden><div class="mbox"><button class="btn x" id="mclose" aria-label="Close">Close</button><div id="mbody"></div></div></div>
@@ -494,11 +544,31 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 
 function start(){
   $('#gate').remove(); $('#app').hidden = false;
-  $('#updated').textContent = 'Data through ' + D.updated;
+  $('#updated').textContent = $('#updated2').textContent = 'Data through ' + D.updated;
+  document.querySelector('[data-tab=top]').classList.add('on');
   buildControls(); applyPreset('28');
 }
+/* ---------- app behaviour ---------- */
+$('#pin').addEventListener('input', () => { if ($('#pin').value.length === 4) $('#gateform').requestSubmit(); });
+$('#lock2').addEventListener('click', () => $('#lock').click());
+const secs = [...document.querySelectorAll('[data-sec]')]; let hold = 0;
+const mark = k => document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
+document.querySelector('.tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; closeModal(); mark(b.dataset.tab); hold = Date.now() + 900; const smooth = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'; if (b.dataset.tab === 'top') window.scrollTo({top:0, behavior:smooth}); else secs.find(x => x.dataset.sec === b.dataset.tab).scrollIntoView({behavior:smooth, block:'start'}); });
+addEventListener('scroll', () => { if (Date.now() < hold || !D) return; let k = 'top'; for (const x of secs) if (x.getBoundingClientRect().top < 160) k = x.dataset.sec; mark(k); }, {passive:true});
+let last = Date.now();
+async function refresh(){
+  let p = ''; try { p = sessionStorage.getItem('gkht_pin') || ''; } catch(e){}
+  if (!D || !p) return; $('#ref').classList.add('spin');
+  try { D = await openLive(p); last = Date.now(); try { sessionStorage.setItem('gkht_an', JSON.stringify(D)); } catch(e){}
+    $('#from').max = $('#to').max = D.asof; $('#updated').textContent = $('#updated2').textContent = 'Data through ' + D.updated;
+    if (R.preset) applyPreset(R.preset); else setRange(R.from, R.to, ''); } catch(e){ $('#updated2').textContent = 'Could not refresh. Showing data through ' + D.updated; }
+  $('#ref').classList.remove('spin');
+}
+$('#ref').addEventListener('click', refresh);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - last > 6e5) refresh(); });
 (function boot(){
-  try { const s = sessionStorage.getItem('gkht_an'); if (s) { D = JSON.parse(s); start(); } } catch(e){}
+  let had = false;
+  try { const s = sessionStorage.getItem('gkht_an'); if (s) { D = JSON.parse(s); had = true; start(); refresh(); } else { const p = sessionStorage.getItem('gkht_pin'); if (p) { $('#pin').value = p; $('#gateform').requestSubmit(); } } } catch(e){}
   if (BLOB && (!window.crypto || !crypto.subtle)) { $('#msg').textContent = 'This page needs a secure (https) connection.'; }
 })();
 </script>
