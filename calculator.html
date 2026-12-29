@@ -68,6 +68,9 @@ textarea{min-height:230px;resize:vertical;line-height:1.5;font-size:.95rem}
 .q small{color:var(--mut)}.q .n{text-align:right;font-variant-numeric:tabular-nums}
 .q .n small{color:var(--up)}
 .q select{width:auto;padding:6px 8px;font-size:.84rem}
+.pay{grid-column:1/-1;font-size:.84rem;color:var(--mut)}.pay .btn{min-height:34px;padding:5px 10px}
+.payf{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:var(--in);border:1px solid var(--line);border-radius:10px;padding:12px}.payf .w{grid-column:1/-1}.payf input{width:100%}
+.inc{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}.inc table{width:100%;border-collapse:collapse;font-size:.9rem}.inc td{padding:4px 0}.inc td:last-child{text-align:right;font-variant-numeric:tabular-nums}.inc tr:last-child td{border-top:1px solid var(--line);font-weight:600;padding-top:7px}
 .tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:99px;font-size:.7rem;padding:1px 8px;margin-left:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
 .stats div{background:var(--in);border:1px solid var(--line);border-radius:6px;padding:11px}.stats b{display:block;font-size:1.25rem}
@@ -223,8 +226,9 @@ body.kb .tabbar,body.kb .save{display:none}
     <section>
       <div class="f">
         <div><label class="l" for="lfind">Search the log</label><input id="lfind" type="search" placeholder="Client, car, partner..."></div>
-        <div><label class="l" for="lstat">Show</label><select id="lstat"><option value="">Everything</option><option>Quoted</option><option>Booked</option><option>Lost</option></select></div>
+        <div><label class="l" for="lstat">Show</label><select id="lstat"><option value="">Everything</option><option>Quoted</option><option>Booked</option><option>Completed</option><option>Lost</option></select></div>
       </div>
+      <div id="income"></div>
       <div id="loglist" style="margin-top:10px"></div>
       <button class="btn" id="csv" type="button" style="margin-top:12px">Download as spreadsheet (CSV)</button>
     </section>
@@ -433,9 +437,9 @@ $('#copy').addEventListener('click', async () => {
   toast(stale ? 'Copied, but prices changed after you edited it' : v.includes('$____') ? 'Copied. The deposit is still blank' : 'Copied');
 });
 $('#save').addEventListener('click', async () => {
-  const c = calc(S), b = $('#save'); b.disabled = true; b.textContent = 'Saving…';
+  const c = calc(S), b = $('#save'), was = curStatus === 'Completed' ? X(DB.quotes.find(q => q.id === curId) || {}) : {}, keep = {}; ['paidOn','paidBy','paidOut','payNote'].forEach(k => { if (was[k] !== undefined) keep[k] = was[k]; }); b.disabled = true; b.textContent = 'Saving…';
   try {
-    const j = await api({action:'save', quote: {id: curId, status: curStatus, client: S.client, city: S.city, partner: S.partner, car: S.car, len: cnt(c.n, S.unit), total: c.total, mine: c.mine, state: Object.assign({}, S, {edits: edits})}});
+    const j = await api({action:'save', quote: {id: curId, status: curStatus, client: S.client, city: S.city, partner: S.partner, car: S.car, len: cnt(c.n, S.unit), total: c.total, mine: c.mine, state: Object.assign({}, keep, S, {edits: edits})}});
     curId = j.id; DB.quotes = j.quotes; dirty = false; draft(); log(); toast('Saved to the log');
   } catch (e) { toast('Not saved. Check your connection and try again'); }
   b.disabled = false; show();
@@ -448,26 +452,52 @@ function view(v) { ['calc','log'].forEach(k => { $('#v-' + k).hidden = k !== v; 
 $('#t-calc').addEventListener('click', () => view('calc')); $('#t-log').addEventListener('click', () => { log(); view('log'); });
 const dt = v => { const d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); };
 function shown() { const q = $('#lfind').value.trim().toLowerCase(), st = $('#lstat').value; return DB.quotes.filter(x => (!st || x.status === st) && (!q || (x.client + ' ' + x.car + ' ' + x.partner + ' ' + x.city + ' ' + (x.state && x.state.phone || '')).toLowerCase().includes(q))); }
+const X = x => x.state || {}, isDone = x => x.status === 'Completed';
+const paidOn = x => isDone(x) ? X(x).paidOn || local(new Date(x.saved)).slice(0, 10) : '';
+const day = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : ''; };
+const order = x => isDone(x) ? paidOn(x) : local(new Date(x.saved)).slice(0, 10);
+const ownCar = x => X(x).kind === 'own' || P(x.partner).kind === 'own';
+let payId = '';
+function income() {
+  const Y = {}; DB.quotes.filter(isDone).forEach(x => { const y = paidOn(x).slice(0, 4), o = Y[y] = Y[y] || {n: 0, com: 0, own: 0, out: 0}; o.n++; o[ownCar(x) ? 'own' : 'com'] += x.mine; o.out += num(X(x).paidOut); });
+  return Object.keys(Y).sort().reverse().map(y => { const o = Y[y], tr = (a, b) => '<tr><td>' + a + '</td><td>' + b + '</td></tr>';
+    return '<div class="inc"><span class="mono">' + esc(y) + ' income</span><table>' + tr('Completed jobs', o.n) + tr('Commissions received', usd(o.com)) + (o.own ? tr('My car’s rental income, before tax', usd(o.own)) : '') + (o.out ? tr('Paid out on those jobs', usd(-o.out)) : '') + tr('Left after payouts', usd(o.com + o.own - o.out)) + '</table><p class="hint">Repairs, detailing and other costs are not in here. They are in the rental tracker workbook.</p></div>'; }).join('');
+}
+function payForm(x) { const t = X(x), f = (id, l, v, a, w) => '<div' + (w ? ' class="w"' : '') + '><label class="l" for="' + id + '">' + l + '</label><input id="' + id + '" value="' + esc(v) + '" ' + a + '></div>';
+  return '<div class="payf">' + f('py-on', 'Date paid', t.paidOn || local(new Date()).slice(0, 10), 'type="date"') + f('py-amt', ownCar(x) ? 'Rental income, before tax' : 'Commission received', r2(x.mine), 'type="number" inputmode="decimal" step="0.01" min="0"') + f('py-by', 'How I was paid', t.paidBy || '', 'maxlength="60" placeholder="Zelle, Cash App..."') + f('py-out', 'What I paid out', t.paidOut || '', 'type="number" inputmode="decimal" step="0.01" min="0" placeholder="0"') + f('py-note', 'Note', t.payNote || '', 'maxlength="400"', 1) + '<div class="w row"><button type="button" class="btn" data-psave="' + esc(x.id) + '">Save payment</button><button type="button" class="btn" data-pcancel="1">Close</button></div></div>'; }
+function payLine(x) { if (!isDone(x)) return ''; if (payId === x.id) return payForm(x); const t = X(x);
+  return '<div class="pay row"><span>' + (t.paidOn ? 'Paid ' + esc(day(t.paidOn)) + (t.paidBy ? ' by ' + esc(t.paidBy) : '') : 'Payment not filled in') + (num(t.paidOut) ? ' · paid out ' + usd(num(t.paidOut)) : '') + (t.payNote ? '<br>' + esc(t.payNote) : '') + '</span><button type="button" class="btn" data-pedit="' + esc(x.id) + '">Edit payment</button></div>'; }
 function log() {
-  const Q = DB.quotes, bk = Q.filter(x => x.status === 'Booked'), op = Q.filter(x => x.status === 'Quoted'), done = bk.length + Q.filter(x => x.status === 'Lost').length, sum = a => a.reduce((t, x) => t + x.mine, 0);
-  $('#stats').innerHTML = [['Quotes saved', Q.length], ['Booked', bk.length + (done ? ' (' + Math.round(bk.length / done * 100) + '% won)' : '')], ['Commission booked', usd(sum(bk))], ['Commission still open', usd(sum(op))]].map(x => '<div><span class="mono">' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
-  $('#loglist').innerHTML = shown().map(x => {
+  const Q = DB.quotes, is = s => Q.filter(x => x.status === s), bk = is('Booked'), op = is('Quoted'), dn = is('Completed'), won = bk.length + dn.filter(x => !X(x).past).length, done = won + is('Lost').length, sum = a => a.reduce((t, x) => t + x.mine, 0);
+  $('#stats').innerHTML = [['Still open', op.length + ' · ' + usd(sum(op))], ['Booked', bk.length + ' · ' + usd(sum(bk))], ['Completed', dn.length + ' · ' + usd(sum(dn))], ['Quotes won', done ? Math.round(won / done * 100) + '%' : '–']].map(x => '<div><span class="mono">' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
+  $('#income').innerHTML = income();
+  $('#loglist').innerHTML = shown().slice().sort((a, b) => order(a) < order(b) ? 1 : order(a) > order(b) ? -1 : 0).map(x => {
     const old = x.status === 'Quoted' && Date.now() - new Date(x.saved) > 1728e5;
-    return '<div class="q"><div><button type="button" class="nm" data-open="' + esc(x.id) + '">' + esc(x.client || 'No name') + ' · ' + esc(x.car) + '</button>' + (old ? '<span class="tag">follow up</span>' : '') + '<br><small>' + esc(dt(x.saved)) + ' · ' + esc(x.len) + ' · ' + esc(x.partner) + ' · ' + esc(x.city) + '</small></div><div class="n">' + usd(x.total) + '<br><small>' + usd(x.mine) + ' mine</small></div><div class="row"><select aria-label="Status for ' + esc(x.client || x.car) + '" data-st="' + esc(x.id) + '">' + ['Quoted','Booked','Lost'].map(s => '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select><button type="button" class="btn" data-rm="' + esc(x.id) + '" style="min-height:34px;padding:5px 10px">Remove</button></div></div>';
+    return '<div class="q"><div><button type="button" class="nm" data-open="' + esc(x.id) + '">' + esc(x.client || (X(x).past ? 'Client not recorded' : 'No name')) + ' · ' + esc(x.car) + '</button>' + (old ? '<span class="tag">follow up</span>' : '') + '<br><small>' + [isDone(x) ? '' : dt(x.saved), x.len, x.partner, x.city].filter(Boolean).map(esc).join(' · ') + '</small></div><div class="n">' + (x.total ? usd(x.total) + '<br>' : '') + '<small>' + usd(x.mine) + (ownCar(x) ? ' income' : ' mine') + '</small></div><div class="row"><select aria-label="Status for ' + esc(x.client || x.car) + '" data-st="' + esc(x.id) + '">' + ['Quoted','Booked','Completed','Lost'].map(s => '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select><button type="button" class="btn" data-rm="' + esc(x.id) + '" style="min-height:34px;padding:5px 10px">Remove</button></div>' + payLine(x) + '</div>';
   }).join('') || '<p style="color:var(--mut)">' + (Q.length ? 'Nothing matches.' : 'No quotes yet. Build one in the calculator and press "Save to log".') + '</p>';
+}
+async function savePay(id, b) {
+  const x = DB.quotes.find(q => q.id === id); if (!x) return; const on = $('#py-on').value, amt = num($('#py-amt').value);
+  if (!/^\d{4}-\d\d-\d\d$/.test(on)) return toast('Pick the date you were paid');
+  const st = Object.assign({}, X(x), {paidOn: on, paidBy: $('#py-by').value.trim(), paidOut: num($('#py-out').value), payNote: $('#py-note').value.trim()});
+  b.disabled = true;
+  try { DB.quotes = (await api({action:'save', quote: {id: x.id, status: 'Completed', client: x.client, city: x.city, partner: x.partner, car: x.car, len: x.len, total: x.total, mine: amt, state: st}})).quotes; payId = ''; log(); toast('Payment saved'); }
+  catch (e) { b.disabled = false; toast('Not saved. Try again'); }
 }
 $('#lfind').addEventListener('input', log); $('#lstat').addEventListener('change', log);
 $('#loglist').addEventListener('click', e => {
   const o = e.target.closest('[data-open]'), r = e.target.closest('[data-rm]');
-  if (o) { const x = DB.quotes.find(q => q.id === o.dataset.open); if (!x || !x.state) return toast('This one can’t be reopened'); if (dirty && S && !confirm('Open this quote? Your current one has changes that are not saved.')) return;
+  if (o) { const x = DB.quotes.find(q => q.id === o.dataset.open); if (!x || !x.state || !x.state.car) return toast('Past job. Only the payment was recorded'); if (isDone(x)) return toast('Completed jobs are locked. Use Edit payment'); if (dirty && S && !confirm('Open this quote? Your current one has changes that are not saved.')) return;
     S = JSON.parse(JSON.stringify(x.state)); edits = S.edits || {}; delete S.edits; curId = x.id; curStatus = x.status; dirty = false; show(); view('calc'); }
   if (r && confirm('Remove this quote from the log?')) status(r.dataset.rm, 'Removed');
+  const pe = e.target.closest('[data-pedit]'), ps = e.target.closest('[data-psave]');
+  if (pe) { payId = pe.dataset.pedit; log(); } if (e.target.closest('[data-pcancel]')) { payId = ''; log(); } if (ps) savePay(ps.dataset.psave, ps);
 });
-$('#loglist').addEventListener('change', e => { const s = e.target.closest('[data-st]'); if (s) status(s.dataset.st, s.value); });
+$('#loglist').addEventListener('change', e => { const s = e.target.closest('[data-st]'); if (s) { if (s.value === 'Completed') payId = s.dataset.st; status(s.dataset.st, s.value); } });
 async function status(id, st) { try { DB.quotes = (await api({action:'status', id: id, status: st})).quotes; if (id === curId) { if (st === 'Removed') { curId = ''; curStatus = 'Quoted'; show(); } else curStatus = st; } toast(st === 'Removed' ? 'Removed' : 'Marked ' + st.toLowerCase()); } catch (e) { toast('Not saved. Try again'); } log(); }
 $('#csv').addEventListener('click', () => {
   const q = v => { v = String(v === undefined || v === null ? '' : v); if (/^[=+\-@]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  const rows = [['Saved','Status','Client','Phone or note','City','Partner','Car','Length','Client total','My commission']].concat(shown().map(x => [dt(x.saved), x.status, x.client, x.state && x.state.phone, x.city, x.partner, x.car, x.len, x.total, x.mine]));
+  const rows = [['Saved','Status','Client','Phone or note','City','Partner','Car','Length','Client total','My commission or income','Date paid','Paid by','Paid out','Payment note']].concat(shown().map(x => [dt(x.saved), x.status, x.client, x.state && x.state.phone, x.city, x.partner, x.car, x.len, x.total || '', x.mine, paidOn(x), X(x).paidBy, X(x).paidOut || '', X(x).payNote]));
   const file = new File(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], 'gkht-quotes.csv', {type:'text/csv'});
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files: [file]})) { navigator.share({files: [file]}).catch(() => {}); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = 'gkht-quotes.csv'; a.click();
