@@ -137,8 +137,14 @@
     <div class="car-detail__left">
       <div class="car-detail__main-img">
         <img src="../img/la-joon-porsche-911-gt3-rs-1.webp" alt="Porsche 911 GT3 RS 991.2" id="mainPhoto"
-             onerror="this.src='../logo.svg'; this.style.objectFit='contain'; this.style.padding='40px'" width="1672" height="941">
+             onerror="this.src='../logo.svg'; this.style.objectFit='contain'; this.style.padding='40px'" width="1073" height="805">
       </div>
+      <div class="gallery">
+          <div class="gallery__thumbs">
+            <div class="gallery__thumb active" data-src="../img/la-joon-porsche-911-gt3-rs-1.webp"><img src="../img/la-joon-porsche-911-gt3-rs-1.webp" alt="Photo 1" loading="lazy" width="1073" height="805"></div>
+            <div class="gallery__thumb" data-src="../img/la-joon-porsche-911-gt3-rs-2.webp"><img src="../img/la-joon-porsche-911-gt3-rs-2.webp" alt="Photo 2" loading="lazy" width="1092" height="1800"></div>
+          </div>
+        </div>
     </div>
 
     <div class="car-detail__right">
@@ -245,5 +251,14 @@
   </footer>
 
   <script src="../script.js"></script>
+  <script>
+    document.querySelectorAll('.gallery__thumb').forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        document.getElementById('mainPhoto').src = thumb.dataset.src;
+        document.querySelectorAll('.gallery__thumb').forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
